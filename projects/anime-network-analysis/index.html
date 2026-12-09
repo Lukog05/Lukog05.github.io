@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime Production and Character Network Analysis</title>
+<meta name="description" content="Network analysis of anime production roles and characters with data from the AniList API.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Anime Production and Character Network Analysis</h1>
+  <p class="sub">DTU 02805 Social Graphs and Interactions · December 2025</p>
+
+  <div class="stats">
+    <div class="stat"><b>38,013</b><span>staff across 1,533 anime</span></div>
+    <div class="stat"><b>1,578</b><span>production roles in the role network</span></div>
+    <div class="stat"><b>127,065</b><span>edges between 3,947 characters</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Do the communities and hubs of the story world match those of the production industry? Two networks built from AniList data answer this: one of production staff roles, one of characters.</p>
+
+  <h2>Data</h2>
+  <ul>
+    <li>Custom Python scraper for the public AniList GraphQL API, with resume support and a limit of 30 requests per minute.</li>
+    <li>Production data: anime with more than 100 listed staff, which reduces 21,752 anime to 1,533, with 38,013 staff and 1,578 roles.</li>
+    <li>Character data: 100 anime from the AniList top list, 3,947 characters.</li>
+  </ul>
+
+  <h2>Approach</h2>
+  <ul>
+    <li>Role familiarity network: two roles are linked when the same staff member held both. 1,578 nodes and 7,869 edges.</li>
+    <li>Backbone extraction with the disparity filter to keep only the significant role links.</li>
+    <li>Directed role-order graph (5,214 edges) that shows which role staff hold first, as a view of career paths.</li>
+    <li>Character network: characters linked by shared anime. Louvain community detection, degree, clustering and density per genre.</li>
+    <li>Sentiment of 3,045 character descriptions with TextBlob, compared across genres and between central and peripheral characters.</li>
+  </ul>
+
+  <figure>
+    <img src="role-backbone.png" alt="Backbone of the role familiarity network after the disparity filter, with the 10 highest-degree roles highlighted" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+    <figcaption class="sub" style="margin-top:6px">Role familiarity network backbone after the disparity filter. Right: the roles with the highest degree.</figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Character network: dense local clusters, with average clustering 0.98 and a diameter of 9 in the largest component.</li>
+    <li>Hub roles in the production backbone: background art, animation director, episode director, production assistant and production desk.</li>
+    <li>Background art links strongly to CG set and prop modelling, a sign of CG work entering painted backgrounds.</li>
+    <li>In-betweening links to key animation, and key animation links to animation direction: a visible career path in the industry.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>NetworkX</li><li>python-louvain</li><li>TextBlob</li><li>GraphQL API</li><li>pandas</li><li>matplotlib</li></ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/Lukog05/Social_Graphs_and_Interactions/tree/main/Final%20Assignment">github.com/Lukog05/Social_Graphs_and_Interactions</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereo Perception and 3D Tracking Pipeline</title>
+<meta name="description" content="Stereo vision pipeline for driving scenes: calibration, depth, object detection and 3D Kalman tracking.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Stereo Perception and 3D Tracking Pipeline</h1>
+  <p class="sub">DTU 34759 Perception for Autonomous Systems · December 2025</p>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>stereo driving sequences (145, 209 and 286 frames)</span></div>
+    <div class="stat"><b>8 steps</b><span>from calibration to 3D tracks and demo video</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Detect pedestrians, cyclists and cars in stereo camera images of street scenes, estimate their distance, and follow each object in 3D, also when it is hidden for a few frames.</p>
+
+  <h2>Pipeline</h2>
+  <ol>
+    <li>Stereo calibration from 19 chessboard image pairs, with high-error boards removed before a second pass.</li>
+    <li>Rectification of all sequences and a check of the vertical misalignment after rectification.</li>
+    <li>Disparity with OpenCV semi-global block matching (SGBM), converted to depth in the range 0.5 m to 80 m, plus 3D point clouds.</li>
+    <li>2D detection of people, bicycles and vehicles with a pretrained YOLO model.</li>
+    <li>3D position of each detection from the median depth around the box centre and the pinhole camera model.</li>
+    <li>3D tracking with a constant-velocity Kalman filter per object and Hungarian matching on 3D distance.</li>
+    <li>Occlusion handling: a track survives up to 8 frames without a detection, with the Kalman filter predicting its position.</li>
+    <li>Labelled output frames with track ID, class and distance, joined into a demo video.</li>
+  </ol>
+
+  <figure>
+    <img src="detections.png" alt="Street scene with bounding boxes around detected people, a bicycle and a truck" style="width:100%;border-radius:10px;border:1px solid var(--line)">
+    <figcaption class="sub" style="margin-top:6px">2D detections on a frame of sequence 1, before depth and 3D tracking.</figcaption>
+  </figure>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>OpenCV</li><li>Ultralytics YOLO</li><li>PyTorch</li><li>Kalman filter</li><li>SciPy</li><li>Open3D</li></ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/pars-ema/Perception12/tree/main/Final_Project">github.com/pars-ema/Perception12</a></p>
+</main>
+</body>
+</html>
