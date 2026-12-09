@@ -5,54 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gokul Desu – Projects</title>
 <meta name="description" content="Project portfolio of Gokul Desu, MSc Autonomous Systems at DTU.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Runs before first paint: mark JS support and skip the intro on return visits.
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var seen = false;
+    try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    if (seen || location.hash === '#projects') d.classList.add('skip-intro');
+  })();
+</script>
 </head>
-<body>
-<main>
-  <h1>Gokul Desu</h1>
-  <p class="sub">MSc in Autonomous Systems, Technical University of Denmark (DTU), expected June 2027</p>
-  <p class="links">
+<body class="home">
+
+<!-- Intro curtain: the logo draws itself, then the two halves open. -->
+<div class="intro" aria-hidden="true">
+  <div class="curtain top"></div>
+  <div class="curtain bottom"></div>
+  <svg class="logo intro-logo" viewBox="0 0 120 120" role="img">
+    <rect x="6" y="6" width="108" height="108" rx="26" pathLength="1"/>
+    <text x="60" y="79" text-anchor="middle">GD</text>
+  </svg>
+</div>
+
+<header class="hero">
+  <svg class="logo hero-logo" viewBox="0 0 120 120" role="img" aria-label="GD logo">
+    <rect x="6" y="6" width="108" height="108" rx="26" pathLength="1"/>
+    <text x="60" y="79" text-anchor="middle">GD</text>
+  </svg>
+  <h1 class="big" aria-label="Projects">
+    <span style="--i:0">P</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">j</span><span style="--i:4">e</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span>
+  </h1>
+  <p class="hero-sub">Gokul Desu · MSc in Autonomous Systems, DTU</p>
+  <p class="links hero-sub">
     <a href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a>
     <a href="https://github.com/Lukog05">GitHub</a>
   </p>
+  <a class="scroll-cue" href="#projects" aria-label="Scroll to the project list">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v15M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
 
-  <h2>Projects</h2>
+<section id="projects" class="list">
+  <h2 class="list-title">All projects</h2>
   <div class="cards">
-    <a class="card" href="projects/or-delay-analysis/">
+    <a class="card" style="--i:0" href="projects/or-delay-analysis/">
       <h3>Operating Room Delay Analysis</h3>
       <p>Delay analysis of 133,158 operations for Rigshospitalet. Random forest delay prediction with AUC 0.87.</p>
     </a>
-    <a class="card" href="projects/mushroom-mlops/">
+    <a class="card" style="--i:1" href="projects/mushroom-mlops/">
       <h3>Mushroom Safety Classification MLOps Pipeline</h3>
       <p>4-class image classifier with DVC, CI, Docker and FastAPI on Google Cloud Run. Load-tested at 242 requests/s.</p>
     </a>
-    <a class="card" href="projects/multi-agent-pathfinding/">
+    <a class="card" style="--i:2" href="projects/multi-agent-pathfinding/">
       <h3>Multi-Agent Pathfinding Client</h3>
       <p>3rd place overall and 1st place for solving time in the DTU course competition. 51 of 69 levels solved.</p>
     </a>
-    <a class="card" href="projects/diabetes-bayesian-models/">
+    <a class="card" style="--i:3" href="projects/diabetes-bayesian-models/">
       <h3>Bayesian Models for Diabetes Risk Prediction</h3>
       <p>Hierarchical Bayesian logistic regression, Gaussian processes and mixtures in Pyro. Test AUC 0.838.</p>
     </a>
-    <a class="card" href="projects/stereo-perception-tracking/">
+    <a class="card" style="--i:4" href="projects/stereo-perception-tracking/">
       <h3>Stereo Perception and 3D Tracking Pipeline</h3>
       <p>Stereo calibration, depth, YOLO detection and 3D Kalman tracking of road users through occlusions.</p>
     </a>
-    <a class="card" href="projects/anime-network-analysis/">
+    <a class="card" style="--i:5" href="projects/anime-network-analysis/">
       <h3>Anime Production and Character Network Analysis</h3>
       <p>Role and character networks from 38,013 staff and 3,947 characters via the AniList API. Louvain, disparity filter, sentiment.</p>
     </a>
-    <a class="card" href="projects/fake-face-detection/">
+    <a class="card" style="--i:6" href="projects/fake-face-detection/">
       <h3>Fake-Face Detection</h3>
       <p>Comparison of 5 deep learning models for real versus AI-generated faces. Best test accuracy 91.8%.</p>
     </a>
-    <a class="card" href="projects/hpc-wall-heating/">
+    <a class="card" style="--i:7" href="projects/hpc-wall-heating/">
       <h3>Wall Heating Simulation (HPC)</h3>
       <p>Parallel heat simulation over 4,571 building floorplans with multiprocessing, Numba and CUDA.</p>
     </a>
   </div>
-
   <footer>Course projects at DTU.</footer>
-</main>
+</section>
+
+<script>
+  // Cards fly out from the bottom-right corner when the list scrolls into view.
+  (function () {
+    var list = document.querySelector('.list');
+    if (!('IntersectionObserver' in window)) { list.classList.add('in'); return; }
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { list.classList.add('in'); obs.disconnect(); }
+      });
+    }, { threshold: 0.12 }).observe(list);
+  })();
+
+  // The clicked card morphs into the project page (browsers with view transitions).
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function () { card.style.viewTransitionName = 'project'; });
+  });
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('.card').forEach(function (c) { c.style.viewTransitionName = ''; });
+  });
+</script>
 </body>
 </html>

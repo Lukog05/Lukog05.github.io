@@ -48,3 +48,73 @@ li { margin-bottom: 6px; }
 .card p { color: var(--muted); margin: 0; }
 .links a { margin-right: 16px; }
 footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Motion: page-to-page morph ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(project) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(project), ::view-transition-new(project) { height: 100%; object-fit: cover; object-position: top left; }
+
+/* ---------- Project pages: content rises in ---------- */
+body:not(.home) main { view-transition-name: project; background: var(--bg); }
+body:not(.home) main > * { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+body:not(.home) main > *:nth-child(1) { animation-delay: 0.05s; }
+body:not(.home) main > *:nth-child(2) { animation-delay: 0.12s; }
+body:not(.home) main > *:nth-child(3) { animation-delay: 0.19s; }
+body:not(.home) main > *:nth-child(4) { animation-delay: 0.26s; }
+body:not(.home) main > *:nth-child(n+5) { animation-delay: 0.33s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- Logo ---------- */
+.logo rect { fill: none; stroke: var(--accent); stroke-width: 5; }
+.logo text { font: 800 54px system-ui, "Segoe UI", Arial, sans-serif; fill: var(--fg); }
+
+/* ---------- Home: intro curtain ---------- */
+body.home { overflow-x: clip; }
+.intro { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.curtain { position: absolute; left: 0; right: 0; height: 50.5%; background: #0e1420; }
+.curtain.top { top: 0; animation: open-up 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.5s both; }
+.curtain.bottom { bottom: 0; animation: open-down 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.5s both; }
+@keyframes open-up { to { transform: translateY(-101%); } }
+@keyframes open-down { to { transform: translateY(101%); } }
+.intro-logo { position: absolute; top: 50%; left: 50%; width: 132px; height: 132px; margin: -66px 0 0 -66px; animation: logo-out 0.35s ease-in 1.3s both; }
+.intro-logo rect { stroke: #7fb0ea; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s ease-out 0.15s forwards; }
+.intro-logo text { fill: #ffffff; stroke: #ffffff; stroke-width: 1.5; fill-opacity: 0; stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 0.9s ease-out 0.3s forwards, fill-in 0.4s ease-out 0.9s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fill-in { to { fill-opacity: 1; } }
+@keyframes logo-out { to { opacity: 0; transform: scale(0.8); } }
+
+/* ---------- Home: hero ---------- */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 16px 96px; position: relative; }
+.hero-logo { width: 76px; height: 76px; margin-bottom: 18px; animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.9s both; }
+.big { font-size: clamp(3.6rem, 17vw, 12rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0 0 18px; overflow: hidden; padding-bottom: 0.12em; }
+.big span { display: inline-block; animation: letter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(1.95s + var(--i) * 0.06s); }
+@keyframes letter { from { transform: translateY(110%); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+.hero-sub { color: var(--muted); margin: 0 0 8px; animation: rise 0.7s ease-out 2.6s both; }
+.scroll-cue { position: absolute; bottom: 28px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transform: translateX(-50%); animation: cue-in 0.6s ease-out 3s both, bob 1.8s ease-in-out 3.6s infinite; }
+.scroll-cue:hover { text-decoration: none; color: var(--accent); }
+@keyframes cue-in { from { opacity: 0; } }
+@keyframes bob { 50% { transform: translate(-50%, 8px); } }
+
+/* Return visits: no curtain, no waiting. */
+.skip-intro .intro { display: none; }
+.skip-intro .hero-logo, .skip-intro .hero-sub, .skip-intro .scroll-cue { animation-delay: 0s, 0.6s; }
+.skip-intro .big span { animation-delay: calc(var(--i) * 0.04s); }
+
+/* ---------- Home: project list flies out from the bottom right ---------- */
+.list { max-width: 1040px; margin: 0 auto; padding: 72px 16px 64px; min-height: 100vh; }
+.list-title { font-size: clamp(1.6rem, 4vw, 2.4rem); border: 0; margin: 0 0 24px; }
+.list .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.card { transition: border-color 0.2s, box-shadow 0.2s, translate 0.2s; }
+.card:hover { translate: 0 -3px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14); }
+.js .list-title { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+.js .list.in .list-title { opacity: 1; transform: none; }
+.js .list .card { opacity: 0; transform: translate(70vw, 70vh) scale(0.08) rotate(8deg); transform-origin: bottom right; }
+.js .list.in .card { opacity: 1; transform: none; transition: opacity 0.5s ease-out, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s, translate 0.2s; transition-delay: calc(var(--i) * 0.08s), calc(var(--i) * 0.08s), 0s, 0s, 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .intro { display: none; }
+  .js .list .card, .js .list-title { opacity: 1; transform: none; }
+}
