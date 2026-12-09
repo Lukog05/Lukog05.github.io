@@ -220,3 +220,46 @@ figcaption { margin-top: var(--s-100); color: var(--muted); }
   .card:hover, .tile:hover, .card:active, .tile:active, .btn:active { transform: none; }
   .menu a { transform: none; }
 }
+
+/* ---------- Page background: glow, dot grid, cursor spotlight, grain ----------
+   A deliberate exception to the flat-background rule, at the owner's request.
+   Four fixed layers behind all content. Nothing here animates on its own. */
+:root {
+  --dot: rgba(0, 0, 0, 0.16);
+  --dot-hot: rgba(0, 0, 0, 0.6);
+  --glow: rgba(0, 0, 0, 0.07);
+  --spot: rgba(0, 0, 0, 0.04);
+  --grain: 0.05;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dot: rgba(255, 255, 255, 0.15);
+    --dot-hot: rgba(255, 255, 255, 0.75);
+    --glow: rgba(255, 255, 255, 0.11);
+    --spot: rgba(255, 255, 255, 0.05);
+    --grain: 0.07;
+  }
+}
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.bg > div { position: absolute; inset: 0; }
+.bg-glow { background: radial-gradient(ellipse 70% 55% at 50% -8%, var(--glow), transparent 70%); }
+.bg-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+  background-size: 24px 24px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 0%, #000 25%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 0%, #000 25%, rgba(0, 0, 0, 0.3) 100%);
+}
+/* Brighter copy of the grid, shown only in a circle around the cursor. */
+.bg-hot {
+  background-image: radial-gradient(var(--dot-hot) 1px, transparent 1.5px), radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), var(--spot), transparent);
+  background-size: 24px 24px, 100% 100%; background-position: center top, 0 0;
+  -webkit-mask-image: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  mask-image: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  opacity: 0; transition: opacity 500ms var(--curve);
+}
+.bg-hot.on { opacity: 1; }
+.bg-grain {
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}

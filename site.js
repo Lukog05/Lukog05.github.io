@@ -64,3 +64,22 @@
     }
   }
 })();
+
+// Background: the bright dot layer follows the cursor (mouse devices only).
+(function () {
+  var hot = document.querySelector('.bg-hot');
+  if (!hot || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var x = 0, y = 0, queued = false;
+  window.addEventListener('pointermove', function (e) {
+    x = e.clientX; y = e.clientY;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      hot.style.setProperty('--mx', x + 'px');
+      hot.style.setProperty('--my', y + 'px');
+      hot.classList.add('on');
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () { hot.classList.remove('on'); });
+})();

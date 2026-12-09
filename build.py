@@ -253,6 +253,7 @@ def head(title, desc, root, path):
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="bg-glow"></div><div class="bg-dots"></div><div class="bg-hot"></div><div class="bg-grain"></div></div>
 <a class="skip button-sm" href="#main">Skip to content</a>
 """
 
