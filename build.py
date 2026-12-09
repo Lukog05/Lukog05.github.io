@@ -321,16 +321,16 @@ def index():
         </div>"""
         for name, items in SKILLS
     )
-    desc = "Eight AI and data projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and hospital data analysis."
+    desc = "Eight AI and data projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and data analysis."
     body = f"""<main id="main">
   <section class="hero">
     <div class="wrap">
       <h1 class="heading-1 reveal">AI and data projects<br>with measured results</h1>
-      <p class="sub reveal" style="--d:1">Eight projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and data analysis for a hospital.</p>
+      <p class="sub reveal" style="--d:1">Eight projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and large scale data analysis.</p>
       <a class="btn button-md reveal" style="--d:2" href="#projects">See the projects <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
       <p class="proof-line caption-2 reveal" style="--d:3">Two years at IBM · AI engineering at Enclaverse · MSc in Autonomous Systems at DTU, June 2027</p>
       <div class="tiles">
-        <a class="tile reveal" style="--d:1" href="projects/or-delay-analysis/"><b class="heading-3">133,158</b><span class="body-6">hospital operations analysed to find what delays surgery</span></a>
+        <a class="tile reveal" style="--d:1" href="projects/or-delay-analysis/"><b class="heading-3">133,158</b><span class="body-6">records analysed to find the main cause of operational delays</span></a>
         <a class="tile reveal" style="--d:2" href="projects/multi-agent-pathfinding/"><b class="heading-3">1st place</b><span class="body-6">for solving time in the DTU multi agent planning competition</span></a>
         <a class="tile reveal" style="--d:3" href="projects/mushroom-mlops/"><b class="heading-3">242 req/s</b><span class="body-6">load test of an image classifier deployed on Google Cloud Run</span></a>
       </div>
@@ -351,7 +351,7 @@ def index():
 
   <section class="tagline" aria-label="Summary">
     <div class="wrap">
-      <p class="heading-3">Every project here ends in something measured: a ranked result, a deployed service, or a number a hospital can act on.</p>
+      <p class="heading-3">Every project here ends in something measured: a ranked result, a deployed service, or a number a decision maker can act on.</p>
     </div>
   </section>
 
