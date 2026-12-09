@@ -351,7 +351,7 @@ def index():
 
   <section class="tagline" aria-label="Summary">
     <div class="wrap">
-      <p class="heading-3">Every project here ends in something measured: a ranked result, a deployed service, or a number a decision maker can act on.</p>
+      <p class="heading-3">Every project here ends in something measured: a ranked result, a deployed service, or a number someone can act on.</p>
     </div>
   </section>
 
