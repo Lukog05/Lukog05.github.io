@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake-Face Detection</title>
+<meta name="description" content="Comparison of 5 deep learning models for real versus AI-generated face detection.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Fake-Face Detection</h1>
+  <p class="sub">DTU 02456 Deep Learning · December 2024</p>
+
+  <div class="stats">
+    <div class="stat"><b>5</b><span>models compared</span></div>
+    <div class="stat"><b>91.8%</b><span>best test accuracy</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Tell real face photos apart from AI-generated ones, and test how a face-emotion model behaves on generated faces.</p>
+
+  <h2>Approach</h2>
+  <ul>
+    <li>5 models compared on the same real-versus-generated face data, including a ResNet50-based classifier.</li>
+    <li>An emotion recognition model tested on real faces and on AI-generated faces.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Best test accuracy: 91.8% (encoding model).</li>
+    <li>The emotion model reaches 63.4% on real faces but only 26.8% on AI-generated faces.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>PyTorch</li><li>ResNet50</li></ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/Lukog05/Deep-Learning-Project">github.com/Lukog05/Deep-Learning-Project</a></p>
+</main>
+</body>
+</html>

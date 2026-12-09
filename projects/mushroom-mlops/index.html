@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Safety Classification MLOps Pipeline</title>
+<meta name="description" content="End-to-end MLOps pipeline for a 4-class mushroom safety image classifier.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Mushroom Safety Classification MLOps Pipeline</h1>
+  <p class="sub">DTU 02476 Machine Learning Operations · January 2025</p>
+
+  <div class="stats">
+    <div class="stat"><b>4</b><span>safety classes</span></div>
+    <div class="stat"><b>68%</b><span>test coverage (12 tests)</span></div>
+    <div class="stat"><b>242 req/s</b><span>load test on Cloud Run</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Classify mushroom images into 4 safety classes: edible, conditionally edible, poisonous and deadly. The data is imbalanced: fewer than 50 images in the "deadly" class, more than 1,500 in the other classes. The course goal: a reproducible pipeline from data to a deployed model, not only a model.</p>
+
+  <h2>Pipeline</h2>
+  <ul>
+    <li>Data versioning with DVC. Image augmentation with Albumentations.</li>
+    <li>Training with PyTorch Lightning, configuration with Hydra, experiment tracking with Weights &amp; Biases.</li>
+    <li>3 Docker images: training, API and frontend.</li>
+    <li>CI with GitHub Actions: linting, tests and coverage on several operating systems and Python versions.</li>
+    <li>Training on Vertex AI. FastAPI backend and Streamlit frontend on Cloud Run. Builds with Cloud Build, data in Cloud Storage.</li>
+    <li>Documentation with MkDocs.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Deployed API and frontend on Google Cloud Run.</li>
+    <li>Load test: 242 requests per second with 2–3% failed requests.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>PyTorch Lightning</li><li>DVC</li><li>Hydra</li><li>Weights &amp; Biases</li><li>Docker</li><li>GitHub Actions</li><li>FastAPI</li><li>Streamlit</li><li>GCP</li></ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/Radu-s-Org-DTU/dtu_mlops_project">github.com/Radu-s-Org-DTU/dtu_mlops_project</a></p>
+</main>
+</body>
+</html>

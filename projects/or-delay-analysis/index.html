@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Room Delay Analysis</title>
+<meta name="description" content="Delay analysis of 133,158 operations for Rigshospitalet.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Operating Room Delay Analysis</h1>
+  <p class="sub">DTU 42576 From Analytics to Action · Partner: Rigshospitalet · June 2026</p>
+
+  <div class="stats">
+    <div class="stat"><b>133,158</b><span>completed operations analysed</span></div>
+    <div class="stat"><b>~43 min</b><span>median delay when room preparation is late</span></div>
+    <div class="stat"><b>0.87</b><span>AUC, delay over 30 min</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Operations at the hospital often start later than planned. The goal: find which factors cause the delays and which ones the hospital can act on.</p>
+
+  <h2>Approach</h2>
+  <ul>
+    <li>Data: 2 years of operations, 247 variables, 133,158 completed operations.</li>
+    <li>Descriptive analysis of start delays across the operating day.</li>
+    <li>Random forest classifier that flags operations delayed by more than 30 min.</li>
+    <li>k-means clustering (k = 4) with PCA on 83,585 cases to find groups of similar operations.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Late room preparation is the main lever: median delay of 43 min when preparation is late, against −3 min when it is on time.</li>
+    <li>65% of first operations of the day start late. 72.7% of all operations are delayed, and 33.1% are delayed by more than 30 min.</li>
+    <li>Delay classifier: AUC 0.87, accuracy 0.80.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Random forest</li><li>k-means</li><li>PCA</li></ul>
+
+  <h2>Code and data</h2>
+  <p>The hospital data is confidential. This page shows aggregate results only, and the code is not public.</p>
+</main>
+</body>
+</html>

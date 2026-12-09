@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Pathfinding Client</title>
+<meta name="description" content="Multi-agent pathfinding client that placed 1st for solving time in the DTU course competition.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← All projects</a>
+  <h1>Multi-Agent Pathfinding Client</h1>
+  <p class="sub">DTU 02285 Artificial Intelligence and Multi-Agent Systems · June 2026</p>
+
+  <div class="stats">
+    <div class="stat"><b>1st</b><span>place for solving time</span></div>
+    <div class="stat"><b>3rd</b><span>place overall</span></div>
+    <div class="stat"><b>51 / 69</b><span>competition levels solved</span></div>
+  </div>
+
+  <h2>Problem</h2>
+  <p>Many agents move boxes to goal cells on a shared grid without collisions. Each level has a 3-minute timeout and a limit of 20,000 joint actions. The course ends with a competition across all clients.</p>
+
+  <h2>Approach</h2>
+  <ul>
+    <li>Goal assignment with the Hungarian algorithm.</li>
+    <li>Fallback chain of planners: joint A*, PIBT, greedy search, CBS and cooperative A*.</li>
+    <li>Plan repair with Large Neighbourhood Search (LNS2).</li>
+  </ul>
+
+  <h2>Results</h2>
+  <ul>
+    <li>3rd place overall and 1st place for solving time in the course competition.</li>
+    <li>51 of 69 levels solved, 48 of them in under 1 second.</li>
+  </ul>
+
+  <h2>Tools</h2>
+  <ul class="chips"><li>Python</li><li>A*</li><li>CBS</li><li>PIBT</li><li>LNS2</li><li>Hungarian algorithm</li></ul>
+
+  <h2>Code</h2>
+  <p><a href="https://github.com/Lukog05/Multiagent">github.com/Lukog05/Multiagent</a></p>
+</main>
+</body>
+</html>
