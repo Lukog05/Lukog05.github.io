@@ -3,58 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayesian Models for Diabetes Risk Prediction</title>
-<meta name="description" content="Hierarchical Bayesian logistic regression, Gaussian-process classifiers and mixtures in Pyro for diabetes risk prediction.">
+<title>Bayesian models for diabetes risk prediction · Gokul Desu</title>
+<meta name="description" content="Hierarchical Bayesian logistic regression, Gaussian processes and mixtures in Pyro. Best test AUC 0.838.">
+<link rel="canonical" href="https://lukog05.github.io/projects/diabetes-bayesian-models/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bayesian models for diabetes risk prediction · Gokul Desu">
+<meta property="og:description" content="Hierarchical Bayesian logistic regression, Gaussian processes and mixtures in Pyro. Best test AUC 0.838.">
+<meta property="og:url" content="https://lukog05.github.io/projects/diabetes-bayesian-models/">
+<meta property="og:image" content="https://lukog05.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="../../style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<main>
-  <a class="back" href="../../#projects">← All projects</a>
-  <h1>Bayesian Models for Diabetes Risk Prediction</h1>
-  <p class="sub">DTU 42186 Model-Based Machine Learning · May 2026</p>
-
-  <div class="stats">
-    <div class="stat"><b>5</b><span>models, each adding one Bayesian component</span></div>
-    <div class="stat"><b>0.838</b><span>best test AUC (hierarchical Bayesian logistic regression)</span></div>
-    <div class="stat"><b>0.070</b><span>best calibration error (Gaussian process)</span></div>
+<a class="skip button-sm" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand caption-4" href="../../" aria-label="Gokul Desu, home">GD</a>
+  <ul class="nav-links">
+      <li><a class="title-4" style="--i:0" href="../../#projects" aria-current="page">Projects</a></li>
+      <li><a class="title-4" style="--i:1" href="../../#about">About</a></li>
+      <li><a class="title-4" style="--i:2" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a></li>
+      <li><a class="title-4" style="--i:3" href="https://github.com/Lukog05">GitHub</a></li>
+  </ul>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+<div class="menu" id="menu">
+  <ul>
+    <li><a class="heading-4" style="--i:0" href="../../#projects" aria-current="page">Projects</a></li>
+    <li><a class="heading-4" style="--i:1" href="../../#about">About</a></li>
+    <li><a class="heading-4" style="--i:2" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a></li>
+    <li><a class="heading-4" style="--i:3" href="https://github.com/Lukog05">GitHub</a></li>
+  </ul>
+</div>
+<main id="main" class="project">
+<article class="wrap narrow">
+  <a class="back text-link caption-1" href="../../#projects"><i class="ph ph-arrow-left" aria-hidden="true"></i> All projects</a>
+  <h1 class="heading-2 reveal">Bayesian models for diabetes risk prediction</h1>
+  <p class="meta caption-2 reveal" style="--d:1">DTU 42186 Model Based Machine Learning · May 2026</p>
+  <div class="stats reveal" style="--d:2">
+    <div class="stat"><b class="heading-4">5</b><span class="body-6">models, each adding one Bayesian component</span></div>
+    <div class="stat"><b class="heading-4">0.838</b><span class="body-6">best test AUC, hierarchical Bayesian logistic regression</span></div>
+    <div class="stat"><b class="heading-4">0.070</b><span class="body-6">best calibration error, Gaussian process</span></div>
   </div>
-
-  <h2>Problem</h2>
-  <p>Predict diabetes onset within five years, with calibrated probabilities, a ranking of the clinical features, and correct handling of missing values. A second question: does the data contain hidden patient subtypes?</p>
-
-  <h2>Data</h2>
-  <ul>
-    <li>Pima Indians Diabetes Database (public): 768 patients, 8 clinical features, 34.9% positive cases.</li>
-    <li>Zero values treated as missing: 48.7% of insulin values and 29.6% of skin-thickness values.</li>
-    <li>Stratified split: 537 training and 231 test patients.</li>
-  </ul>
-
-  <h2>Models</h2>
-  <ul>
-    <li>M0: logistic regression baseline (scikit-learn).</li>
-    <li>M1: hierarchical Bayesian logistic regression with age-group intercepts, fitted with stochastic variational inference and checked against NUTS (0 divergences).</li>
-    <li>M2: Gaussian-process classifier with an ARD kernel for feature relevance.</li>
-    <li>M3: M2 plus Bayesian imputation of 652 missing values as latent variables.</li>
-    <li>M4: two-component mixture of linear-plus-GP models, with the discrete assignment summed out by enumeration.</li>
-    <li>Model checks: prior and posterior predictive checks, WAIC, reliability diagrams and a 3-seed stability check.</li>
-  </ul>
-
-  <h2>Results</h2>
-  <ul>
-    <li>Test AUC: 0.837 (M0), 0.838 (M1), 0.826 (M2), 0.825 (M3), 0.828 (M4). Extra model components did not raise AUC on this small dataset.</li>
-    <li>Calibration: the GP model M2 has the lowest expected calibration error, 0.070 against 0.075 for the baseline.</li>
-    <li>Model fit: the mixture M4 has the best WAIC (509.5 against 514.6 for M1).</li>
-    <li>Feature relevance from the ARD length-scales: glucose first, then age, insulin and BMI. Blood pressure is the least relevant.</li>
-    <li>No distinct patient subtypes: the two mixture components have nearly identical length-scales.</li>
-    <li>Stable results: test AUC of M3 varies by 0.0003 across 3 random seeds.</li>
-  </ul>
-
-  <h2>Tools</h2>
-  <ul class="chips"><li>Python</li><li>Pyro</li><li>PyTorch</li><li>scikit-learn</li><li>Gaussian processes</li><li>Variational inference</li><li>MCMC (NUTS)</li></ul>
-
-  <h2>Code</h2>
-  <p>The repository is private.</p>
+  <div class="block reveal">
+    <h2 class="heading-5">Problem</h2>
+    <p class="body-3">Predict diabetes onset within five years, with calibrated probabilities, a ranking of the clinical features, and correct handling of missing values. A second question: does the data contain hidden patient subtypes?</p>
+  </div>
+  <div class="block reveal">
+    <h2 class="heading-5">Data</h2>
+    <ul class="body-3">
+      <li>Pima Indians Diabetes Database (public): 768 patients, 8 clinical features, 34.9% positive cases.</li>
+      <li>Zero values treated as missing: 48.7% of insulin values and 29.6% of skin thickness values.</li>
+      <li>Stratified split: 537 training and 231 test patients.</li>
+    </ul>
+  </div>
+  <div class="block reveal">
+    <h2 class="heading-5">Models</h2>
+    <ul class="body-3">
+      <li>M0: logistic regression baseline (scikit-learn).</li>
+      <li>M1: hierarchical Bayesian logistic regression with one intercept per age group, fitted with stochastic variational inference and checked against NUTS (0 divergences).</li>
+      <li>M2: Gaussian process classifier with an ARD kernel for feature relevance.</li>
+      <li>M3: M2 plus Bayesian imputation of 652 missing values as latent variables.</li>
+      <li>M4: mixture of two models, each a linear term plus a Gaussian process, with the discrete assignment summed out by enumeration.</li>
+      <li>Model checks: prior and posterior predictive checks, WAIC, reliability diagrams and a stability check over 3 seeds.</li>
+    </ul>
+  </div>
+  <div class="block reveal">
+    <h2 class="heading-5">Results</h2>
+    <ul class="body-3">
+      <li>Test AUC: 0.837 (M0), 0.838 (M1), 0.826 (M2), 0.825 (M3), 0.828 (M4). Extra model components did not raise AUC on this small dataset.</li>
+      <li>Calibration: the Gaussian process model M2 has the lowest expected calibration error, 0.070 against 0.075 for the baseline.</li>
+      <li>Model fit: the mixture M4 has the best WAIC (509.5 against 514.6 for M1).</li>
+      <li>Feature relevance from the ARD length scales: glucose first, then age, insulin and BMI. Blood pressure is the least relevant.</li>
+      <li>No distinct patient subtypes: the two mixture components have nearly identical length scales.</li>
+      <li>Stable results: test AUC of M3 varies by 0.0003 across 3 random seeds.</li>
+    </ul>
+  </div>
+  <div class="block reveal">
+    <h2 class="heading-5">Tools</h2>
+    <ul class="chips caption-1"><li>Python</li><li>Pyro</li><li>PyTorch</li><li>scikit-learn</li><li>Gaussian processes</li><li>Variational inference</li><li>MCMC (NUTS)</li></ul>
+  </div>
+  <div class="block reveal">
+    <h2 class="heading-5">Code and data</h2>
+    <p class="body-3">The repository is private.</p>
+  </div>
+  <div class="block reveal">
+    <a class="btn button-md" href="../stereo-perception-tracking/">Next project: Stereo perception and 3D tracking pipeline <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</article>
 </main>
+<footer>
+  <div class="wrap caption-2">
+    <span>Gokul Desu · Copenhagen, Denmark</span>
+    <nav aria-label="Footer">
+      <a class="text-link" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a>
+      <a class="text-link" href="https://github.com/Lukog05">GitHub</a>
+      <a class="text-link" href="../../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script src="../../site.js"></script>
 </body>
 </html>

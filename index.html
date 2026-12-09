@@ -3,110 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gokul Desu – Projects</title>
-<meta name="description" content="Project portfolio of Gokul Desu, MSc Autonomous Systems at DTU.">
+<title>Gokul Desu · AI and data projects</title>
+<meta name="description" content="Eight AI and data projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and hospital data analysis.">
+<link rel="canonical" href="https://lukog05.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gokul Desu · AI and data projects">
+<meta property="og:description" content="Eight AI and data projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and hospital data analysis.">
+<meta property="og:url" content="https://lukog05.github.io/">
+<meta property="og:image" content="https://lukog05.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="style.css">
-<script>
-  // Runs before first paint: mark JS support and skip the intro on return visits.
-  (function () {
-    var d = document.documentElement;
-    d.classList.add('js');
-    var seen = false;
-    try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-    if (seen || location.hash === '#projects') d.classList.add('skip-intro');
-  })();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="home">
-
-<!-- Intro curtain: the logo draws itself, then the two halves open. -->
-<div class="intro" aria-hidden="true">
-  <div class="curtain top"></div>
-  <div class="curtain bottom"></div>
-  <svg class="logo intro-logo" viewBox="0 0 120 120" role="img">
-    <rect x="6" y="6" width="108" height="108" rx="26" pathLength="1"/>
-    <text x="60" y="79" text-anchor="middle">GD</text>
-  </svg>
+<body>
+<a class="skip button-sm" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="brand caption-4" href="./" aria-label="Gokul Desu, home">GD</a>
+  <ul class="nav-links">
+      <li><a class="title-4" style="--i:0" href="#projects" aria-current="page">Projects</a></li>
+      <li><a class="title-4" style="--i:1" href="#about">About</a></li>
+      <li><a class="title-4" style="--i:2" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a></li>
+      <li><a class="title-4" style="--i:3" href="https://github.com/Lukog05">GitHub</a></li>
+  </ul>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+</nav>
+<div class="menu" id="menu">
+  <ul>
+    <li><a class="heading-4" style="--i:0" href="#projects" aria-current="page">Projects</a></li>
+    <li><a class="heading-4" style="--i:1" href="#about">About</a></li>
+    <li><a class="heading-4" style="--i:2" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a></li>
+    <li><a class="heading-4" style="--i:3" href="https://github.com/Lukog05">GitHub</a></li>
+  </ul>
 </div>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="heading-1 reveal">AI and data projects<br>with measured results</h1>
+      <p class="sub reveal" style="--d:1">Eight projects by Gokul Desu: machine learning pipelines, Bayesian models, planning agents and data analysis for a hospital.</p>
+      <a class="btn button-md reveal" style="--d:2" href="#projects">See the projects <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+      <p class="proof-line caption-2 reveal" style="--d:3">Two years at IBM · AI engineering at Enclaverse · MSc in Autonomous Systems at DTU, June 2027</p>
+      <div class="tiles">
+        <a class="tile reveal" style="--d:1" href="projects/or-delay-analysis/"><b class="heading-3">133,158</b><span class="body-6">hospital operations analysed to find what delays surgery</span></a>
+        <a class="tile reveal" style="--d:2" href="projects/multi-agent-pathfinding/"><b class="heading-3">1st place</b><span class="body-6">for solving time in the DTU multi agent planning competition</span></a>
+        <a class="tile reveal" style="--d:3" href="projects/mushroom-mlops/"><b class="heading-3">242 req/s</b><span class="body-6">load test of an image classifier deployed on Google Cloud Run</span></a>
+      </div>
+    </div>
+  </section>
 
-<header class="hero">
-  <svg class="logo hero-logo" viewBox="0 0 120 120" role="img" aria-label="GD logo">
-    <rect x="6" y="6" width="108" height="108" rx="26" pathLength="1"/>
-    <text x="60" y="79" text-anchor="middle">GD</text>
-  </svg>
-  <h1 class="big" aria-label="Projects">
-    <span style="--i:0">P</span><span style="--i:1">r</span><span style="--i:2">o</span><span style="--i:3">j</span><span style="--i:4">e</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">s</span>
-  </h1>
-  <p class="hero-sub">Gokul Desu · MSc in Autonomous Systems, DTU</p>
-  <p class="links hero-sub">
-    <a href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a>
-    <a href="https://github.com/Lukog05">GitHub</a>
-  </p>
-  <a class="scroll-cue" href="#projects" aria-label="Scroll to the project list">
-    <span>Scroll</span>
-    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v15M5 13l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</header>
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="heading-2">Projects</h2>
+        <p class="body-3">Each page states the problem, the approach, the measured result and the tools.</p>
+      </div>
+      <div class="cards">
+      <a class="card reveal" style="--d:0" href="projects/or-delay-analysis/">
+        <span class="tag caption-4">Data analysis</span>
+        <h3 class="title-1">Operating room delay analysis</h3>
+        <p class="body-6">Delay analysis of 133,158 operations for Rigshospitalet. A random forest flags long delays with AUC 0.87.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:1" href="projects/mushroom-mlops/">
+        <span class="tag caption-4">MLOps</span>
+        <h3 class="title-1">Mushroom safety classification MLOps pipeline</h3>
+        <p class="body-6">Image classifier with 4 safety classes, versioned data, CI, Docker and FastAPI on Google Cloud Run. Load tested at 242 requests/s.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:0" href="projects/multi-agent-pathfinding/">
+        <span class="tag caption-4">Planning and search</span>
+        <h3 class="title-1">Multi agent pathfinding client</h3>
+        <p class="body-6">3rd place overall and 1st place for solving time in the DTU course competition. 51 of 69 levels solved.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:1" href="projects/diabetes-bayesian-models/">
+        <span class="tag caption-4">Bayesian machine learning</span>
+        <h3 class="title-1">Bayesian models for diabetes risk prediction</h3>
+        <p class="body-6">Hierarchical Bayesian logistic regression, Gaussian processes and mixtures in Pyro. Best test AUC 0.838.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:0" href="projects/stereo-perception-tracking/">
+        <span class="tag caption-4">Computer vision</span>
+        <h3 class="title-1">Stereo perception and 3D tracking pipeline</h3>
+        <p class="body-6">Stereo calibration, depth, YOLO detection and 3D Kalman tracking of road users through occlusions.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:1" href="projects/anime-network-analysis/">
+        <span class="tag caption-4">Network science</span>
+        <h3 class="title-1">Anime production and character network analysis</h3>
+        <p class="body-6">Role and character networks from 38,013 staff and 3,947 characters via the AniList API. Louvain, disparity filter and sentiment.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:0" href="projects/fake-face-detection/">
+        <span class="tag caption-4">Deep learning</span>
+        <h3 class="title-1">Fake face detection</h3>
+        <p class="body-6">Comparison of 5 deep learning models for real versus AI generated faces. Best test accuracy 91.8%.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="card reveal" style="--d:1" href="projects/hpc-wall-heating/">
+        <span class="tag caption-4">High performance computing</span>
+        <h3 class="title-1">Wall heating simulation (HPC)</h3>
+        <p class="body-6">Parallel heat simulation over 4,571 building floorplans with multiprocessing, Numba and CUDA.</p>
+        <span class="open button-sm">Open project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      </div>
+    </div>
+  </section>
 
-<section id="projects" class="list">
-  <h2 class="list-title">All projects</h2>
-  <div class="cards">
-    <a class="card" style="--i:0" href="projects/or-delay-analysis/">
-      <h3>Operating Room Delay Analysis</h3>
-      <p>Delay analysis of 133,158 operations for Rigshospitalet. Random forest delay prediction with AUC 0.87.</p>
-    </a>
-    <a class="card" style="--i:1" href="projects/mushroom-mlops/">
-      <h3>Mushroom Safety Classification MLOps Pipeline</h3>
-      <p>4-class image classifier with DVC, CI, Docker and FastAPI on Google Cloud Run. Load-tested at 242 requests/s.</p>
-    </a>
-    <a class="card" style="--i:2" href="projects/multi-agent-pathfinding/">
-      <h3>Multi-Agent Pathfinding Client</h3>
-      <p>3rd place overall and 1st place for solving time in the DTU course competition. 51 of 69 levels solved.</p>
-    </a>
-    <a class="card" style="--i:3" href="projects/diabetes-bayesian-models/">
-      <h3>Bayesian Models for Diabetes Risk Prediction</h3>
-      <p>Hierarchical Bayesian logistic regression, Gaussian processes and mixtures in Pyro. Test AUC 0.838.</p>
-    </a>
-    <a class="card" style="--i:4" href="projects/stereo-perception-tracking/">
-      <h3>Stereo Perception and 3D Tracking Pipeline</h3>
-      <p>Stereo calibration, depth, YOLO detection and 3D Kalman tracking of road users through occlusions.</p>
-    </a>
-    <a class="card" style="--i:5" href="projects/anime-network-analysis/">
-      <h3>Anime Production and Character Network Analysis</h3>
-      <p>Role and character networks from 38,013 staff and 3,947 characters via the AniList API. Louvain, disparity filter, sentiment.</p>
-    </a>
-    <a class="card" style="--i:6" href="projects/fake-face-detection/">
-      <h3>Fake-Face Detection</h3>
-      <p>Comparison of 5 deep learning models for real versus AI-generated faces. Best test accuracy 91.8%.</p>
-    </a>
-    <a class="card" style="--i:7" href="projects/hpc-wall-heating/">
-      <h3>Wall Heating Simulation (HPC)</h3>
-      <p>Parallel heat simulation over 4,571 building floorplans with multiprocessing, Numba and CUDA.</p>
-    </a>
+  <section class="tagline" aria-label="Summary">
+    <div class="wrap">
+      <p class="heading-3">Every project here ends in something measured: a ranked result, a deployed service, or a number a hospital can act on.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <h2 class="heading-2">About</h2>
+        <p class="body-3" style="margin-top: var(--s-300)">Gokul Desu is completing an MSc in Autonomous Systems at the Technical University of Denmark, with graduation in June 2027.</p>
+        <p class="body-3">Before DTU: two years as an Associate Consultant at IBM on SAP order to cash projects. Now: AI engineering and operations at Enclaverse, building LLM agents and automation workflows.</p>
+      </div>
+      <div class="reveal" style="--d:1">
+        <div class="skill-group">
+          <h3 class="title-3">AI and LLM</h3>
+          <ul class="chips caption-1"><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>Claude API</li><li>LLM agents</li><li>MCP</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="title-3">MLOps and cloud</h3>
+          <ul class="chips caption-1"><li>Docker</li><li>GitHub Actions</li><li>DVC</li><li>Weights &amp; Biases</li><li>GCP</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="title-3">Data and BI</h3>
+          <ul class="chips caption-1"><li>SQL</li><li>pandas</li><li>NumPy</li><li>Power BI</li><li>Excel</li><li>SAP S/4HANA</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="title-3">Automation and web</h3>
+          <ul class="chips caption-1"><li>n8n</li><li>JavaScript</li><li>REST APIs</li><li>React</li><li>PostgreSQL</li><li>Git</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap reveal">
+      <h2 class="heading-2">Pick a project and read the result</h2>
+      <a class="btn button-md" href="#projects">See the projects <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap caption-2">
+    <span>Gokul Desu · Copenhagen, Denmark</span>
+    <nav aria-label="Footer">
+      <a class="text-link" href="https://www.linkedin.com/in/gokuldesu/">LinkedIn</a>
+      <a class="text-link" href="https://github.com/Lukog05">GitHub</a>
+      <a class="text-link" href="privacy.html">Privacy</a>
+    </nav>
   </div>
-  <footer>Course projects at DTU.</footer>
-</section>
-
-<script>
-  // Cards fly out from the bottom-right corner when the list scrolls into view.
-  (function () {
-    var list = document.querySelector('.list');
-    if (!('IntersectionObserver' in window)) { list.classList.add('in'); return; }
-    new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { list.classList.add('in'); obs.disconnect(); }
-      });
-    }, { threshold: 0.12 }).observe(list);
-  })();
-
-  // The clicked card morphs into the project page (browsers with view transitions).
-  document.querySelectorAll('.card').forEach(function (card) {
-    card.addEventListener('click', function () { card.style.viewTransitionName = 'project'; });
-  });
-  window.addEventListener('pageshow', function () {
-    document.querySelectorAll('.card').forEach(function (c) { c.style.viewTransitionName = ''; });
-  });
-</script>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>
